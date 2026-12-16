@@ -1,4 +1,4 @@
-# reactive-table-pipeline
+# A reactive table for data enrichment
 
 A tiny engine that gives a table an **execution model**: columns that run
 enrichment and workflows against their own row, gate themselves on
@@ -41,18 +41,7 @@ triggers the next action.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    subgraph T["one table (per row)"]
-        A[company / industry / description] -->|condition: company set| E[enrichment column]
-        E -->|writes back| B[email_domain / headcount / tech_stack]
-        A -->|condition: industry AND description filled| S[scoring workflow column]
-        B --> S
-        S -->|writes back| Q[score_reasoning / qualified]
-        H[reviewer sets approved] -->|watched column changed| F[follow-up workflow column]
-        F -->|writes back| M[follow_up_email]
-    end
-```
+![A reactive table for data enrichment · Architecture and data flow](docs/architecture.svg)
 
 No arrows leave the table — that is the point.
 
